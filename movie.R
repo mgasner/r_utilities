@@ -170,7 +170,7 @@ make.iterations <- function(dataset, n, name, by = 1, kernel.control = FALSE, ex
 								
 make.kernel.iterations <- function(dataset, n, name, extends = NULL, ...) {
 	num.entities <- length(entities(dataset))
-	num.features <- length(entities(dataset))
+	num.features <- length(features(dataset))
 	
 	handles <- list()
 	

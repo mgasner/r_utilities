@@ -8,8 +8,8 @@ change.ip <- function(ip, objects = ls(.GlobalEnv)) {
       y <- get(x)
       server(y) <- ip
       assign(x, y)
-    } else if (is.list(x)) {
-      change.ip(ip, x)
+    } else if (is.list(get(x))) {
+      change.ip(ip, get(x))
     }
   })
 }

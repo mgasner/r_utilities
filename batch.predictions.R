@@ -65,12 +65,12 @@ start.batch.predictions <- function (handle,
 		num.batches <- ceiling(dim(df)[1] / rows.per.batch)
 		
 		if (mode == "interactive") {
-			ok <- readline(prompt = (paste("Will batch by", batch.rows, "rows, for", num.batches, "total batches. OK?\n")))
+			ok <- readline(prompt = (paste("Will batch by", rows.per.batch, "rows, for", num.batches, "total batches. OK?\n")))
 			if (! ok %in% c("Y", "Yes", "OK", "yes", "y", "YES", "ok")) {
 				stop("Stopped by user.")
 			}
 		} else {
-			print(paste("Batching by", batch.rows, "rows, for", num.batches, "total batches.\n"))
+			print(paste("Batching by", rows.per.batch, "rows, for", num.batches, "total batches.\n"))
 		}
 		
 		r <- 1
@@ -79,9 +79,9 @@ start.batch.predictions <- function (handle,
 		cat("Batching...")
 		for (i in 1:num.batches) {
 			if (i == num.batches) {
-				ff <- df[(((i - 1) * batch.rows) + 1):dim(df)[1], -tgt]
+				ff <- df[(((i - 1) * rows.per.batch) + 1):dim(df)[1], -tgt]
 			} else {
-				ff <- df[(((i - 1) * batch.rows) + 1):(i * batch.rows), -tgt]
+				ff <- df[(((i - 1) * rows.per.batch) + 1):(i * rows.per.batch), -tgt]
 			}
 			cat(paste(i, " "))
 			handles[[i]] <- tryCatch(start.predictions(handle, dataset, n, fixed.features = ff, predicted.features = target, description = paste("Predictions for", target, "from", substitute(dataset), "batch", i, "of", num.batches)), error = function(e) cat(e))
@@ -90,6 +90,7 @@ start.batch.predictions <- function (handle,
 		handles
 	} else if (type == "by_row") {
 		num.batches <- length(rows)
+		handles <- vector("list", num.batches)
 		if (num.batches > 10) {
 			if (mode == "interactive") {
 				ok <- readline(prompt = (paste("Will make", num.batches, "total predictions requests. OK?\n")))

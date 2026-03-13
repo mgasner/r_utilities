@@ -99,7 +99,7 @@ calculate.auc <- function(dataset, predictions, target, n) {
   else df <- predictions[[1]]@data
   if (length(predictions) > 1) 
     for (i in 2:length(predictions))
-      df <- rbind(df, predictions[[1]]@data)
+      df <- rbind(df, predictions[[i]]@data)
   
   numrows <- dim(dataset@data)[1]
   correct <- 0
@@ -193,7 +193,7 @@ get.predicted.values <- function(dataset, predictions, target, n,
 		}
 		j <- (((num.batches - 1) * rows.per.batch) + 1)
 		k <- (((num.batches - 1) * rows.per.batch) + dim(predictions[[num.batches]])[1])
-		predicted.values[j:k] <- predictions(num.batches)[,target]
+		predicted.values[j:k] <- predictions[[num.batches]][,target]
 		predicted.values
 	}
 }
@@ -208,6 +208,7 @@ get.mean.predicted.values <- function(dataset, predictions, target, n,
 	rows.per.batch <- floor(fixed.cells.limit / (length(features(dataset)) - 1) / n) * n
 	num.batches <- ceiling(dim(dataset@data)[1] / rows.per.batch)
 	
+	true.values <- get.true.values(dataset, predictions, target, n)
 	mean.predicted.values <- c()
 	
 	for (i in 1:length(true.values)) {
@@ -220,11 +221,10 @@ get.mean.predicted.values <- function(dataset, predictions, target, n,
 		p <- ((j - 1) %% rows.per.batch) + 1
 		q <- ((k - 1) %% rows.per.batch) + 1
 		
-		#print(paste(i, j, k, start.batch, end.batch, p, q, "\n"))
 		if (start.batch == end.batch) {
-			mean.predicted.values[i] <- mean(results[[start.batch]][p:q, target])
+			mean.predicted.values[i] <- mean(predictions[[start.batch]][p:q, target])
 		} else {
-			mean.predicted.values[i] <- mean(c(results[[start.batch]][p:rows.per.batch, target], results[[end.batch]][1:q, target]))
+			mean.predicted.values[i] <- mean(c(predictions[[start.batch]][p:rows.per.batch, target], predictions[[end.batch]][1:q, target]))
 		}
 	}
 	mean.predicted.values
