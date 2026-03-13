@@ -246,7 +246,7 @@ roll.forward <- function(handle, dataset, pf, pf.lags, n, t, r,
 		predicted
 	}
 	
-	get.fixed <- function(dataset, pf, pf.lags, ff, ff.lags) {
+	get.fixed <- function(dataset, pf, pf.lags) {
 		fixed <- c()
 		for (i in seq_along(pf)) {
 			if (pf.lags[i] > 0) {
@@ -258,7 +258,7 @@ roll.forward <- function(handle, dataset, pf, pf.lags, n, t, r,
 		fixed
 	}
 	
-	shift.back <- function(dataset, pf, pf.lags, ff, ff.lags) {
+	shift.back <- function(dataset, pf, pf.lags) {
 		df <- dataset@data
 		for (i in seq_along(pf)) {
 			if (pf.lags[i] > 0) {
@@ -274,7 +274,7 @@ roll.forward <- function(handle, dataset, pf, pf.lags, n, t, r,
 	}
 
 	predicted <- get.predicted(dataset, pf)
-	fixed <- get.fixed(dataset, pf, pf.lags, ff, ff.lags)
+	fixed <- get.fixed(dataset, pf, pf.lags)
 	
 	# right now this doesn't work for rows with NA values
 	handles <- list()
@@ -291,7 +291,7 @@ roll.forward <- function(handle, dataset, pf, pf.lags, n, t, r,
 	}
 
 	for (i in 2:t) {
-		shift <- shift.back(results[[i - 1]])
+		shift <- shift.back(results[[i - 1]], pf, pf.lags)
 		handles[[i]] <- start.predictions(handle, dataset, n, fixed.features = shift@data[,fixed], predicted.features = predicted)
 		results[[i]] <- wait.for.predictions(handles[[i]], dataset, timeout)
 		for (j in predicted) {

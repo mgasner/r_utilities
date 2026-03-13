@@ -57,7 +57,7 @@ summary.samples <- function (result, feature = NULL, verbose = TRUE) {
       print(paste(length(samples(result)), "samples found"))
       print(paste(max(num.features), "features in largest view containing target feature", feature))
       print(paste(min(num.features), "features in smallest view containing target feature", feature))
-      print(paste(mean(num.views), "features in average view containing target feature", feature))
+      print(paste(mean(num.features), "features in average view containing target feature", feature))
       print(paste(max(num.categories), "categories maximum in views containing target feature", feature))
       print(paste(min(num.categories), "categories minimum in views containing target feature", feature))
       print(paste(mean(num.categories), "categories in average view containing target feature", feature))
@@ -66,5 +66,6 @@ summary.samples <- function (result, feature = NULL, verbose = TRUE) {
       print(paste(mean(num.entities), "entities in average category in views containing target feature", feature))
 
     }
-    list(num.features = num.features, num.categories = num.features, num.entities = num.entities)
+    list(num.features = num.features, num.categories = num.categories, num.entities = num.entities)
+  }
 }
